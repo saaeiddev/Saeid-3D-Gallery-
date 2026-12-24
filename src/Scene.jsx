@@ -132,7 +132,7 @@ function World({ item, compact = false, autoRotate = true }) {
       <Pedestal compact={compact} />
       <ContactShadows position={[0, -1.14, 0]} opacity={0.48} scale={4.5} blur={2.2} far={3} />
       {!compact && <><Stars radius={36} depth={22} count={850} factor={3.2} saturation={0.55} fade speed={0.4} /><Sparkles count={85} scale={[5.5, 4.5, 4.5]} size={2.1} speed={0.24} opacity={0.54} color="#bd98ff" /></>}
-      <Environment preset="city" />
+      <Environment preset="studio" />
     </>
   );
 }
