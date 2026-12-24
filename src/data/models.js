@@ -34,7 +34,7 @@ export const MODELS = [
     category: "Creatures",
     type: "Creature Design",
     year: "2026",
-    asset: "https://threejs.org/examples/models/gltf/Fox.glb",
+    asset: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
     scale: 0.022,
     position: [0, -0.55, 0],
     tint: "#ff9b72",
