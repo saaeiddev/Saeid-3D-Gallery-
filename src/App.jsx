@@ -30,11 +30,16 @@ function ModelCard({ item, index, onOpen, onFeature }) {
 
 function DetailModal({ item, onClose, onFeature }) {
   useEffect(() => {
+    if (!item) return undefined;
+    const previousOverflow = document.body.style.overflow;
     const handleKey = (event) => { if (event.key === "Escape") onClose(); };
     document.addEventListener("keydown", handleKey);
     document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", handleKey); document.body.style.overflow = ""; };
-  }, [onClose]);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [item, onClose]);
 
   if (!item) return null;
   return (
