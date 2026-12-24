@@ -1,8 +1,34 @@
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, OrbitControls, Sparkles, Stars, useAnimations, useGLTF } from "@react-three/drei";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
+
+
+class SceneErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error) {
+    console.error("3D preview failed:", error);
+  }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="scene-error">
+          <div className="scene-error-icon">!</div>
+          <strong>3D PREVIEW UNAVAILABLE</strong>
+          <span>This model could not be loaded. The rest of the gallery is still available.</span>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function Asset({ asset, scale = 1, position = [0, 0, 0], rotation = [0, 0, 0], autoRotate = true }) {
   const group = useRef();
@@ -113,6 +139,7 @@ function World({ item, compact = false, autoRotate = true }) {
 
 export function HeroScene({ item }) {
   return (
+    <SceneErrorBoundary>
     <Canvas
       shadows
       dpr={[1, 1.7]}
@@ -127,11 +154,13 @@ export function HeroScene({ item }) {
         <Vignette eskil={false} offset={0.12} darkness={0.72} />
       </EffectComposer>
     </Canvas>
+    </SceneErrorBoundary>
   );
 }
 
 export function ModelPreview({ item, detail = false }) {
   return (
+    <SceneErrorBoundary>
     <Canvas
       dpr={detail ? [1, 1.5] : [1, 1.2]}
       camera={{ position: [0, 0.05, detail ? 4.2 : 3.8], fov: detail ? 38 : 42 }}
@@ -141,5 +170,6 @@ export function ModelPreview({ item, detail = false }) {
       <World item={item} compact />
       <OrbitControls makeDefault enablePan={false} enableZoom={detail} autoRotate={!detail} autoRotateSpeed={0.8} minDistance={2} maxDistance={7} />
     </Canvas>
+    </SceneErrorBoundary>
   );
 }
