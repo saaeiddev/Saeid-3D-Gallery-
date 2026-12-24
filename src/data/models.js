@@ -9,7 +9,7 @@ export const MODELS = [
     asset: "https://modelviewer.dev/shared-assets/models/Astronaut.glb",
     scale: 1.05,
     position: [0, -0.02, 0],
-    tint: "#83f4ea",
+    tint: "#c6a9ff",
     description: "A spacefaring character study. A clean silhouette, compact suit details and a quiet sense of scale — a demo asset standing in for the first original gallery release.",
     demo: true
   },
@@ -23,7 +23,7 @@ export const MODELS = [
     asset: "https://threejs.org/examples/models/gltf/RobotExpressive/RobotExpressive.glb",
     scale: 0.62,
     position: [0, -0.7, 0],
-    tint: "#a994ff",
+    tint: "#a47aff",
     description: "A playful mechanical character study. This sample asset demonstrates how robotic and game-character models can be presented in the interactive gallery.",
     demo: true
   },
@@ -37,7 +37,7 @@ export const MODELS = [
     asset: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
     scale: 0.022,
     position: [0, -0.55, 0],
-    tint: "#ff9b72",
+    tint: "#bd98ff",
     description: "An animated fox model used as a temporary creature-design example. Replace it with an original creature from the studio when ready.",
     demo: true
   },
@@ -51,7 +51,7 @@ export const MODELS = [
     asset: "https://threejs.org/examples/models/gltf/Flamingo.glb",
     scale: 0.012,
     position: [0, -0.15, 0],
-    tint: "#ff83c8",
+    tint: "#d2baff",
     description: "A stylized bird character with a distinctive silhouette, included as a demo while the collection grows.",
     demo: true
   },
@@ -65,7 +65,7 @@ export const MODELS = [
     asset: "https://threejs.org/examples/models/gltf/Horse.glb",
     scale: 0.014,
     position: [0, -0.3, 0],
-    tint: "#a9e49b",
+    tint: "#aa8be8",
     description: "A motion-oriented model preview. The gallery supports animated GLTF assets as well as static character sculpts.",
     demo: true
   },
@@ -79,7 +79,7 @@ export const MODELS = [
     asset: "https://threejs.org/examples/models/gltf/Parrot.glb",
     scale: 0.013,
     position: [0, -0.2, 0],
-    tint: "#66e4d3",
+    tint: "#9360ef",
     description: "A colorful creature demonstration for testing materials, composition and presentation in a realtime environment.",
     demo: true
   }
