@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, Float, Sparkles, Stars, useAnimations, useGLTF } from "@react-three/drei";
+import { ContactShadows, Environment, Float, OrbitControls, Sparkles, Stars, useAnimations, useGLTF } from "@react-three/drei";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 
@@ -121,6 +121,7 @@ export function HeroScene({ item }) {
       onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.18; }}
     >
       <World item={item} />
+      <OrbitControls makeDefault enableDamping dampingFactor={0.075} enablePan={false} minDistance={3.5} maxDistance={8} minPolarAngle={Math.PI * 0.22} maxPolarAngle={Math.PI * 0.78} autoRotate autoRotateSpeed={0.38} />
       <EffectComposer multisampling={4}>
         <Bloom intensity={0.75} luminanceThreshold={0.22} luminanceSmoothing={0.86} mipmapBlur />
         <Vignette eskil={false} offset={0.12} darkness={0.72} />
@@ -138,6 +139,7 @@ export function ModelPreview({ item, detail = false }) {
       onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15; }}
     >
       <World item={item} compact />
+      <OrbitControls makeDefault enablePan={false} enableZoom={detail} autoRotate={!detail} autoRotateSpeed={0.8} minDistance={2} maxDistance={7} />
     </Canvas>
   );
 }
