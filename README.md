@@ -1,35 +1,51 @@
 # Saeid 3D Gallery
 
-An immersive, responsive 3D portfolio for showcasing characters, creatures, animation studies, and digital creations by **Amir Saeid Dehghan**.
+**A realtime 3D playground for characters, creatures and digital worlds.**
 
-## Features
+Built with React, Vite, Three.js, React Three Fiber, Drei and post-processing effects.
 
-- Interactive 3D model previews with orbit and zoom controls.
-- Gallery filters for Characters, Creatures, Mecha, and Animation.
-- Instant search across model names and categories.
-- Full-size model detail viewer.
-- Upload a local **.glb** file to preview it in the hero and gallery.
-- Responsive gaming-inspired interface with neon cyan and violet lighting.
+## Tech stack
+
+- React 19 + Vite
+- Three.js via React Three Fiber
+- Drei: GLTF loading, HDRI environments, particles, floating animation and contact shadows
+- Postprocessing: bloom and vignette
+- Responsive custom UI and interactive model controls
 
 ## Run locally
 
-Open `index.html` in a modern browser with an internet connection. The 3D viewer library, demo models, and web fonts are loaded from their public CDNs.
+```bash
+npm install
+npm run dev
+```
 
-## Publish with GitHub Pages
+Open the local URL printed by Vite.
 
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select the `main` branch and `/(root)`, then save.
-4. After GitHub Pages finishes publishing, the site will be available at:
+## Production build
 
-   https://saaeiddev.github.io/Saeid-3D-Gallery-/
+```bash
+npm run build
+npm run preview
+```
 
-## Add your own work
+## Publish to GitHub Pages
 
-Use **Upload model** on the website to preview a local GLB file. That browser upload is temporary and is not committed to the repository. To make an artwork part of the permanent public gallery, add its GLB asset to the repository and register it in the `demoModels` array in `index.html` with its title, category, preview URL, and description.
+This repository now builds the React app into `dist/` and deploys that folder using GitHub Actions.
 
-The models currently included in the gallery are clearly marked as demo assets. Replace them with original portfolio pieces as they are ready.
+1. Open **Settings → Pages**.
+2. In **Build and deployment → Source**, select **GitHub Actions**.
+3. The workflow at `.github/workflows/deploy.yml` builds and deploys automatically whenever you push to `main`.
+4. Check the **Actions** tab for the build and deployment status.
 
----
+Live site: https://saaeiddev.github.io/Saeid-3D-Gallery-/
+
+## Add your own 3D artwork
+
+- Upload a local `.glb` file from the gallery UI to preview it during the current browser session.
+- For a permanent gallery item, add the GLB to the repository (for example, under `public/models/`) and add an entry in `src/data/models.js`.
+- Set the item's `asset` path to the GitHub Pages public path, and adjust `scale` and `position` for the model's dimensions.
+- Replace the clearly labeled demo assets with your own original creations.
+
+## Credits
 
 Created by **Amir Saeid Dehghan**.
